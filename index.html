@@ -166,6 +166,34 @@ dialog#d-proy{width:min(720px,94vw);height:min(680px,88vh);height:min(680px,88dv
 .fi-fecha{font-size:.78rem;color:var(--muted)}
 .fi-edi-pie,.fi-ver-pie{margin-right:auto}
 @media(max-width:560px){dialog#d-proy{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}.fi{height:100%}.val div{grid-template-columns:7.5rem 1fr 1.4rem}.en-edi{grid-template-columns:1fr auto}.en-edi textarea{grid-column:1/-1;grid-row:2}.fi-add.doble{flex-wrap:wrap}.fi-add.doble input{flex-basis:100%}}
+
+/* --- vista: tarjetas o lista --- */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;font-size:.85rem;padding:.42rem .7rem;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--violet);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--violet);outline-offset:-2px}
+.filas{border:1px solid var(--line);border-radius:14px;background:var(--panel,#fff);overflow:hidden}
+.fl{display:grid;grid-template-columns:.6rem minmax(10rem,17rem) minmax(0,1fr) auto 6.2rem 3.8rem;gap:.7rem;align-items:center;padding:.5rem .8rem;cursor:pointer;border-top:1px solid var(--line);min-height:2.4rem;box-sizing:border-box}
+.fl:first-child{border-top:0}
+.fl:hover,.fl:focus-visible{background:var(--soft);outline:none}
+.fl-n{display:flex;align-items:center;gap:.4rem;min-width:0}
+.fl-n b{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-s{font-size:.84rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fl-m{display:flex;gap:.35rem;align-items:center;justify-content:flex-end}
+.fl .est{justify-self:start}
+.fl-a{text-align:right}
+.fl .ir{font-size:.78rem;font-weight:600;color:var(--violet);text-decoration:none}
+/* --- en curso --- */
+.curso{font-size:.72rem;font-weight:700;border-radius:999px;padding:.12rem .5rem;background:#DDF3EF;color:#0B7566;white-space:nowrap;justify-self:start;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+[data-theme=dark] .curso{background:#123B35;color:#7FDCCB}
+.tj.encurso{border-color:#5CC2B2}
+.fi-curso{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;background:#DDF3EF;color:#0B7566;border-radius:12px;padding:.6rem .8rem;margin-bottom:.9rem;font-weight:600;font-size:.9rem}
+[data-theme=dark] .fi-curso{background:#123B35;color:#7FDCCB}
+.fi-curso .btn{background:var(--panel,#fff);color:var(--ink)}
+.fi-poner{margin-top:.3rem}
+@media(max-width:820px){.fl{grid-template-columns:.6rem minmax(0,1fr) auto;grid-template-areas:"p n e" "p s m";row-gap:.15rem;padding:.55rem .8rem}.fl .pri{grid-area:p;align-self:start;margin-top:.4rem}.fl-n{grid-area:n}.fl .est{grid-area:e;justify-self:end}.fl-s{grid-area:s}.fl-m{grid-area:m}.fl-a{display:none}}
+@media(max-width:560px){.org-top .acc{width:100%}.seg{margin-right:auto}}
 </style>
 </head>
 <body>
@@ -185,7 +213,7 @@ dialog#d-proy{width:min(720px,94vw);height:min(680px,88vh);height:min(680px,88dv
 <main class="org" id="v-app" hidden>
   <div class="org-top">
     <h1><span class="pj-logo" role="img" aria-label="PROjects"><svg class="pj-sim" viewBox="0 0 132 140" aria-hidden="true"><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 1 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/></g><circle cx="66" cy="70" r="32" fill="#6C5CE7"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M52 58h28"/><path d="M52 70h28"/><path d="M52 82h18"/></g><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 0 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/><circle cx="37.3248" cy="-9.856" r="4.48" fill="currentColor"/></g></svg><span class="pj-txt"><b>PRO</b>JECTS</span></span></h1>
-    <div class="acc"><button class="btn prim" id="b-nuevo" type="button">+ Proyecto</button><button class="btn" id="b-grupos" type="button">Ramas y grupos</button><button class="btn" id="b-salir" type="button">Salir</button></div>
+    <div class="acc"><div class="seg" role="group" aria-label="Vista"><button type="button" data-modo="tarjetas">Tarjetas</button><button type="button" data-modo="lista">Lista</button></div><button class="btn prim" id="b-nuevo" type="button">+ Proyecto</button><button class="btn" id="b-grupos" type="button">Ramas y grupos</button><button class="btn" id="b-salir" type="button">Salir</button></div>
   </div>
   <div class="cuerpo">
     <div class="principal">
@@ -285,9 +313,9 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const hoy = () => new Date().toISOString().slice(0, 10);
 let token = null, sha = null, data = null, guardado = "", editando = null;
-const filtros = { identidad: "", estado: "", prioridad: "" };
-let vista = { q: "", agrupar: "grupo" };
-try { token = localStorage.getItem(SKEY); vista.agrupar = localStorage.getItem("yv-projects-agrupar") || "grupo"; } catch {}
+const filtros = { identidad: "", estado: "", prioridad: "", curso: "" };
+let vista = { q: "", agrupar: "grupo", modo: "tarjetas" };
+try { token = localStorage.getItem(SKEY); vista.agrupar = localStorage.getItem("yv-projects-agrupar") || "grupo"; vista.modo = localStorage.getItem("yv-projects-modo") === "lista" ? "lista" : "tarjetas"; } catch {}
 
 const gh = (method, path, body) => fetch(API + path, { method, cache: "no-store",
   headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
@@ -316,13 +344,27 @@ function tarjeta(p) {
   const ok = (u) => /^https?:\/\//.test(u || "");
   const redes = Object.entries(p.redes || {}).filter(([k, u]) => ICONOS[k] && ok(u))
     .map(([k, u]) => `<a class="red" href="${esc(u)}" target="_blank" rel="noopener" title="${k === "instagram" ? "Instagram" : "YouTube"}" aria-label="${k === "instagram" ? "Instagram" : "YouTube"}">${ICONOS[k]}</a>`).join("");
-  return `<div class="tj" role="button" tabindex="0" data-i="${i}">
+  return `<div class="tj${p.en_curso ? " encurso" : ""}" role="button" tabindex="0" data-i="${i}">
     <span class="fila"><span class="pri pri-${esc(p.prioridad)}" title="Prioridad ${esc(nombreDe(PRIORIDADES, p.prioridad))}"></span><b>${esc(p.nombre)}</b>${notaTotal(p) ? `<span class="nota" title="Valoración">${notaTotal(p)}/20</span>` : ""}<span class="est est-${esc(p.estado)}">${esc(nombreDe(ESTADOS, p.estado))}</span></span>
+    ${p.en_curso ? `<span class="curso" title="${esc(textoCurso(p))}">${esc(textoCurso(p))}</span>` : ""}
     ${p.siguiente && p.siguiente !== "—" ? `<span class="sig">${esc(p.siguiente)}</span>` : ""}
     <span class="fila"><span class="ide">${esc(p.identidad === "lab" && nombreDe(RAMAS(), "lab") === "YOUNIVERSES Lab" ? "Lab" : nombreDe(RAMAS(), p.identidad))}</span><span class="donde">${esc(p.donde)}</span>${(p.tareas || []).length ? `<span class="prog" title="Tareas hechas">${p.tareas.filter((t) => t.hecha).length}/${p.tareas.length} tareas</span>` : ""}${redes}${url ? `<a class="ir" href="${esc(url)}" target="_blank" rel="noopener" title="Abrir ${esc(url)}">Abrir ↗</a>` : ""}</span>
   </div>`;
 }
+function fila(p) {
+  const i = data.proyectos.indexOf(p), url = /^https?:\/\//.test(p.url || "") ? p.url : "", nt = notaTotal(p), ts = p.tareas || [];
+  return `<div class="fl${p.en_curso ? " encurso" : ""}" role="button" tabindex="0" data-i="${i}">
+    <span class="pri pri-${esc(p.prioridad)}" title="Prioridad ${esc(nombreDe(PRIORIDADES, p.prioridad))}"></span>
+    <span class="fl-n"><b>${esc(p.nombre)}</b>${p.en_curso ? `<span class="curso" title="${esc(textoCurso(p))}">En curso</span>` : ""}</span>
+    <span class="fl-s">${p.siguiente && p.siguiente !== "—" ? esc(p.siguiente) : ""}</span>
+    <span class="fl-m">${ts.length ? `<span class="prog" title="Tareas hechas">${ts.filter((t) => t.hecha).length}/${ts.length}</span>` : ""}${nt ? `<span class="nota" title="Valoración">${nt}/20</span>` : ""}</span>
+    <span class="est est-${esc(p.estado)}">${esc(nombreDe(ESTADOS, p.estado))}</span>
+    <span class="fl-a">${url ? `<a class="ir" href="${esc(url)}" target="_blank" rel="noopener" title="Abrir ${esc(url)}">Abrir ↗</a>` : ""}</span>
+  </div>`;
+}
+const textoCurso = (p) => { const c = p.en_curso || {}; return "En curso" + (c.quien ? " · " + c.quien : "") + (c.desde ? " · desde el " + fechaBonita(c.desde) : ""); };
 function pintar() {
+  document.querySelectorAll("[data-modo]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.modo === vista.modo));
   selector("#f-identidad", "identidad", RAMAS(), "Rama");
   selector("#f-prioridad", "prioridad", PRIORIDADES, "Prioridad");
   $("#agrupar").value = vista.agrupar;
@@ -332,13 +374,13 @@ function pintar() {
   const cuenta = (k, v) => base.filter((p) => p[k] === v).length;
   const bt = (clave, v, n, l) => `<button type="button" class="${filtros[clave] === v ? "on" : ""}" data-f="${clave}" data-v="${v}" aria-pressed="${filtros[clave] === v}"><b>${n}</b>${l}</button>`;
   const bt2 = (clave, v, n, l) => `<button type="button" class="${filtros[clave] === v ? "on" : ""}" data-f="${clave}" data-v="${v}" aria-pressed="${filtros[clave] === v}"><span>${l}</span><b>${n}</b></button>`;
-  $("#resumen").innerHTML = bt2("prioridad", "alta", vivos.filter((p) => p.prioridad === "alta").length, "Prioridad alta") + '<span class="sep"></span>'
+  $("#resumen").innerHTML = bt2("prioridad", "alta", vivos.filter((p) => p.prioridad === "alta").length, "Prioridad alta") + bt2("curso", "1", vivos.filter((p) => p.en_curso).length, "En curso") + '<span class="sep"></span>'
     + bt2("estado", "", vivos.length, "Todos") + ORDEN_FILTRO.map((v) => bt2("estado", v, cuenta("estado", v), nombreDe(ESTADOS, v))).join("");
   const q = vista.q.toLowerCase();
-  const vis = ps.filter((p) => Object.entries(filtros).every(([k, v]) => !v || p[k] === v) &&
+  const vis = ps.filter((p) => Object.entries(filtros).every(([k, v]) => !v || (k === "curso" ? !!p.en_curso : p[k] === v)) &&
     (filtros.estado === "archivado" || p.estado !== "archivado") &&
     (!q || [p.nombre, p.siguiente, p.notas, p.donde, ...Object.values(p.idea || {}), ...(p.tareas || []).map((t) => t.texto), ...(p.diario || []).map((d) => d.texto), ...(p.docs || []).map((d) => d.nombre + " " + d.enlace)].join(" ").toLowerCase().includes(q)));
-  const seccion = (n, xs) => `<section class="grupo"><h2>${esc(n)} <small>${xs.length}</small></h2><div class="tarjetas">${xs.map(tarjeta).join("")}</div></section>`;
+  const seccion = (n, xs) => `<section class="grupo"><h2>${esc(n)} <small>${xs.length}</small></h2>${vista.modo === "lista" ? `<div class="filas">${xs.map(fila).join("")}</div>` : `<div class="tarjetas">${xs.map(tarjeta).join("")}</div>`}</section>`;
   let html = "";
   if (vista.agrupar === "grupo") {
     for (const [r, rn] of RAMAS()) {
@@ -409,12 +451,14 @@ function verResumen() {
   const todas = pendientes(p), sig = todas.length ? todas[0].texto : p.siguiente, pend = todas.slice(1, 4), ult = (p.diario || [])[0];
   const grupo = (data.grupos.find((g) => g.id === p.grupo) || {}).nombre || "Sin grupo";
   $("#ver-resumen").innerHTML =
-    (sig && sig !== "—" ? `<div class="fi-dato"><span>Siguiente paso</span><p class="fi-sig">${esc(sig)}</p></div>` : "")
+    (p.en_curso ? `<div class="fi-curso"><span>${esc(textoCurso(p))}</span><button class="btn" type="button" data-curso="quitar">Ya no está en curso</button></div>` : "")
+    + (sig && sig !== "—" ? `<div class="fi-dato"><span>Siguiente paso</span><p class="fi-sig">${esc(sig)}</p></div>` : "")
     + `<div class="fi-dato"><span>Rama y grupo</span><p>${esc(nombreDe(RAMAS(), ramaDe(p.grupo)))} · ${esc(grupo)}</p></div>`
     + (p.donde ? `<div class="fi-dato"><span>Dónde está</span><p>${esc(p.donde)}</p></div>` : "")
     + (ok(p.url) || redes ? `<div class="fi-dato"><span>Enlaces</span><div class="fi-links">${ok(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir ↗</a>` : ""}${redes}</div></div>` : "")
     + (pend.length ? `<div class="fi-dato"><span>Después</span><ul class="fi-mini">${pend.map((t) => `<li>${esc(t.texto)}</li>`).join("")}</ul></div>` : "")
-    + (ult ? `<div class="fi-dato"><span>Último en el diario · ${esc(fechaBonita(ult.fecha))}</span><p>${esc(ult.texto)}</p></div>` : "");
+    + (ult ? `<div class="fi-dato"><span>Último en el diario · ${esc(fechaBonita(ult.fecha))}</span><p>${esc(ult.texto)}</p></div>` : "")
+    + (p.en_curso ? "" : `<button class="btn fi-poner" type="button" data-curso="poner" title="Avisa de que se está trabajando en este proyecto (desde este ${esc(dispositivo())})">Marcar «en curso»</button>`);
 }
 function barras(v) { return VALOR.map(([k, l]) => { const n = +(v || {})[k] || 0; return `<div><span>${l}</span><i aria-hidden="true">${[1, 2, 3, 4, 5].map((x) => `<b class="${x <= n ? "on" : ""}"></b>`).join("")}</i><em>${n || "–"}</em></div>`; }).join(""); }
 function verIdea() {
@@ -504,7 +548,9 @@ fp.addEventListener("input", (e) => { const t = e.target, d = t.dataset;
   if (d.dn != null) b.docs[+d.dn].nombre = t.value;
   if (d.de != null) b.docs[+d.de].enlace = t.value;
 });
+const dispositivo = () => (matchMedia("(pointer: coarse)").matches ? "móvil" : "PC");
 fp.addEventListener("click", (e) => { const t = e.target.closest("button"); if (!t) return; const d = t.dataset; let hizo = true;
+  if (d.curso) { if (d.curso === "poner") b.en_curso = { quien: dispositivo(), desde: hoy() }; else delete b.en_curso; if (modo === "leer") guardarFicha(); pintarFicha(); return; }
   if (d.tm) { const ts = b.tareas, k = +d.k, j = k + +d.tm; if (j >= 0 && j < ts.length) [ts[k], ts[j]] = [ts[j], ts[k]]; }
   else if (d.tb) b.tareas.splice(+d.tb, 1);
   else if (d.db) b.diario.splice(+d.db, 1);
@@ -573,24 +619,93 @@ $("#gr-lista").addEventListener("click", (e) => {
 /* --- filtros y búsqueda --- */
 document.addEventListener("click", (e) => {
   const c = e.target.closest("[data-f]");
-  if (c) { const k = c.dataset.f, v = c.dataset.v; filtros[k] = k === "prioridad" && filtros[k] === v ? "" : v; pintar(); return; }
+  if (c) { const k = c.dataset.f, v = c.dataset.v; filtros[k] = (k === "prioridad" || k === "curso") && filtros[k] === v ? "" : v; pintar(); return; }
+  const m = e.target.closest("[data-modo]");
+  if (m) { vista.modo = m.dataset.modo; try { localStorage.setItem("yv-projects-modo", vista.modo); } catch {} pintar(); return; }
   if (e.target.closest("a")) return;
-  const t = e.target.closest(".tj"); if (t) abrir(+t.dataset.i);
+  const t = e.target.closest(".tj, .fl"); if (t) abrir(+t.dataset.i);
 });
 $("#f-identidad").addEventListener("change", (e) => { filtros.identidad = e.target.value; pintar(); });
 $("#f-prioridad").addEventListener("change", (e) => { filtros.prioridad = e.target.value; pintar(); });
-document.addEventListener("keydown", (e) => { const t = e.target.closest && e.target.closest(".tj"); if (t && e.target === t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(+t.dataset.i); } });
+document.addEventListener("keydown", (e) => { const t = e.target.closest && e.target.closest(".tj, .fl"); if (t && e.target === t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(+t.dataset.i); } });
 $("#q").addEventListener("input", (e) => { vista.q = e.target.value; pintar(); });
 $("#agrupar").addEventListener("change", (e) => { vista.agrupar = e.target.value; try { localStorage.setItem("yv-projects-agrupar", vista.agrupar); } catch {} pintar(); });
 
 /* --- guardar y cargar --- */
+/* Unir cambios: si la lista cambió en GitHub desde que se cargó (otro dispositivo o un chat), se trae la
+   versión nueva y se vuelven a aplicar solo los cambios hechos aquí, ficha a ficha. Solo se pregunta cuando
+   la misma ficha (o los grupos) cambió en los dos sitios. «base» es la última versión de GitHub que vio esta página. */
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function unir(base, mio, remoto) {
+  const porId = (xs) => new Map((xs || []).map((p) => [p.id, p]));
+  const B = porId(base.proyectos), M = porId(mio.proyectos), Rm = porId(remoto.proyectos);
+  const res = new Map(Rm), dudas = [];
+  for (const [id, m] of M) {
+    const b = B.get(id), r = Rm.get(id);
+    if (!b) { if (r && !igual(m, r)) dudas.push({ id, nombre: m.nombre, mio: m, suyo: r }); else res.set(id, m); continue; } // nueva aquí
+    if (igual(m, b)) continue;                                   // aquí no se tocó: vale la de GitHub
+    if (!r) { dudas.push({ id, nombre: m.nombre, mio: m, suyo: null }); continue; }   // tocada aquí y borrada allí
+    if (igual(r, b) || igual(r, m)) res.set(id, m); else dudas.push({ id, nombre: m.nombre, mio: m, suyo: r });
+  }
+  for (const [id, b] of B) if (!M.has(id) && Rm.has(id)) {    // borrada aquí
+    if (igual(Rm.get(id), b)) res.delete(id); else dudas.push({ id, nombre: b.nombre, mio: null, suyo: Rm.get(id) });
+  }
+  // el resto de la lista (grupos, ramas…): igual, campo a campo
+  const otros = {};
+  for (const k of new Set([...Object.keys(remoto), ...Object.keys(mio)])) {
+    if (k === "proyectos" || k === "actualizado") continue;
+    if (igual(mio[k], base[k]) || igual(mio[k], remoto[k])) otros[k] = remoto[k];
+    else if (igual(remoto[k], base[k])) otros[k] = mio[k];
+    else { otros[k] = remoto[k]; dudas.push({ campo: k, nombre: k === "grupos" ? "Ramas y grupos (grupos)" : k === "ramas" ? "Ramas y grupos (ramas)" : k, mio: mio[k], suyo: remoto[k] }); }
+  }
+  return { res, otros, dudas };
+}
+function ordenar(base, mio, remoto, res) {
+  const ids = (x) => (x.proyectos || []).map((p) => p.id), bo = ids(base), mo = ids(mio), ro = ids(remoto);
+  const solo = (a, set) => a.filter((id) => set.has(id));
+  const movidoAqui = !igual(solo(mo, new Set(bo)), solo(bo, new Set(mo)));
+  const out = solo(movidoAqui ? mo : ro, res);
+  for (const lista of movidoAqui ? [ro, mo] : [mo, ro]) lista.forEach((id, k) => {
+    if (!res.has(id) || out.includes(id)) return;
+    const prev = lista.slice(0, k).reverse().find((x) => out.includes(x));
+    out.splice(prev ? out.indexOf(prev) + 1 : 0, 0, id);
+  });
+  return out.map((id) => res.get(id));
+}
+async function traerRemoto() { const j = await gh("GET", FILE + "?ref=" + BRANCH); return { sha: j.sha, datos: JSON.parse(unb64(j.content)) }; }
 $("#b-guardar").addEventListener("click", async () => {
-  const b = $("#b-guardar"); b.disabled = true; estado("Guardando…");
-  data.actualizado = hoy();
+  const bt = $("#b-guardar"); bt.disabled = true; estado("Guardando…");
+  let unido = false;
   try {
-    const j = await gh("PUT", FILE, { message: "PROjects: actualiza los proyectos", content: b64(JSON.stringify(data, null, 2) + "\n"), sha: sha || undefined, branch: BRANCH });
-    sha = j.content.sha; guardado = JSON.stringify(data); cambiado(); estado("Guardado.");
-  } catch (err) { b.disabled = false; estado(err.status === 409 || /sha|match/i.test(err.message) ? "La lista ha cambiado desde otro sitio (quizá desde un chat): recarga y repite el cambio." : "No se pudo guardar: " + err.message); }
+    for (let intento = 0; intento < 3; intento++) {
+      data.actualizado = hoy();
+      try {
+        const j = await gh("PUT", FILE, { message: "PROjects: actualiza los proyectos", content: b64(JSON.stringify(data, null, 2) + "\n"), sha: sha || undefined, branch: BRANCH });
+        sha = j.content.sha; guardado = JSON.stringify(data); cambiado(); estado(unido ? "Guardado. Tus cambios se han unido con los que había en GitHub." : "Guardado."); return;
+      } catch (err) {
+        if (!(err.status === 409 || err.status === 422 || /sha|match/i.test(err.message))) throw err;
+        estado("La lista cambió en otro sitio: uniendo los cambios…");
+        const r = await traerRemoto(), base = JSON.parse(guardado), { res, otros, dudas } = unir(base, data, r.datos);
+        if (dudas.length) {
+          const mio = confirm("Estas fichas las has cambiado aquí y también en otro sitio (quizá un chat):\n\n• " + dudas.map((d) => d.nombre || "(sin nombre)").join("\n• ")
+            + "\n\nAceptar: guardar tu versión de estas fichas.\nCancelar: quedarte con la versión de GitHub (tus cambios en ellas se pierden). El resto de tus cambios se guarda igual.");
+          for (const d of dudas) { const v = mio ? d.mio : d.suyo; if (d.campo) otros[d.campo] = v; else if (v) res.set(d.id, v); else res.delete(d.id); }
+        }
+        const nuevo = { ...otros, proyectos: ordenar(base, data, r.datos, res) };
+        data = nuevo; guardado = JSON.stringify(r.datos); sha = r.sha; unido = true; pintar();
+      }
+    }
+    throw new Error("la lista sigue cambiando en otro sitio; prueba otra vez en un momento");
+  } catch (err) { bt.disabled = false; cambiado(); estado("No se pudo guardar: " + err.message); }
+});
+/* Al volver a la pestaña: si en GitHub hay una versión nueva y aquí no hay nada sin guardar, se trae sola. */
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden || !data || !token || $("#d-proy").open || $("#d-grupos").open) return;
+  try {
+    const r = await traerRemoto(); if (r.sha === sha) return;
+    if (JSON.stringify(data) === guardado) { data = r.datos; data.grupos = data.grupos || []; data.proyectos = data.proyectos || []; sha = r.sha; guardado = JSON.stringify(data); pintar(); cambiado(); estado("Actualizado con los últimos cambios de GitHub."); }
+    else estado("Hay cambios nuevos en GitHub: se unirán con los tuyos al guardar.");
+  } catch {}
 });
 $("#b-salir").addEventListener("click", () => { if (data && JSON.stringify(data) !== guardado && !confirm("Hay cambios sin guardar. ¿Salir igualmente?")) return; salir(); });
 addEventListener("beforeunload", (e) => { if (data && JSON.stringify(data) !== guardado) e.preventDefault(); });

@@ -36,6 +36,13 @@ Se abre para leer; «Editar» abre todos los campos.
 - Tareas, entradas del diario y documentos se añaden y se marcan sin entrar en «Editar». «Cancelar» deshace solo lo cambiado desde que se pulsó «Editar».
 - En la lista: tareas hechas y nota en cada tarjeta, búsqueda en todo el contenido y agrupación «Por valoración».
 
+## Lista, «en curso» y guardado
+
+- **Tarjetas / Lista:** botón arriba. La lista es compacta (una fila por proyecto: prioridad, nombre, estado, siguiente paso, tareas, nota y «Abrir»); se recuerda en cada navegador (`yv-projects-modo`).
+- **En curso:** «Marcar «en curso»» en el resumen de la ficha pone `en_curso` con el dispositivo (PC o móvil) y la fecha; los chats lo ponen como `chat: <tema>`. Sale en la tarjeta, la lista, la ficha y el filtro «En curso» del lateral.
+- **Guardar une cambios:** si la lista cambió en GitHub desde que se abrió (un chat u otro dispositivo), la app trae la versión nueva y vuelve a aplicar solo lo cambiado aquí, ficha a ficha (también grupos, ramas y el orden). Solo pregunta si la misma ficha cambió en los dos sitios: Aceptar guarda la tuya; Cancelar se queda con la de GitHub.
+- **Al volver a la pestaña** se trae sola la versión nueva si aquí no hay nada sin guardar; si lo hay, avisa y se une al guardar.
+
 Al guardar, la app solo cambia las fichas tocadas y conserva cualquier campo que no conozca.
 
 ## Formato de los datos (campos nuevos, todos opcionales)
@@ -46,7 +53,8 @@ Al guardar, la app solo cambia las fichas tocadas y conserva cualquier campo que
   "valoracion": { "necesidad": 1, "hueco": 1, "encaje": 1, "viable": 1 },
   "tareas": [{ "texto": "…", "hecha": false }],
   "diario": [{ "fecha": "AAAA-MM-DD", "texto": "…" }],
-  "docs": [{ "nombre": "…", "enlace": "https://… o ideas/archivo.txt" }]
+  "docs": [{ "nombre": "…", "enlace": "https://… o ideas/archivo.txt" }],
+  "en_curso": { "quien": "PC | móvil | chat: <tema>", "desde": "AAAA-MM-DD" }
 }
 ```
 
