@@ -3,7 +3,7 @@
 // Solo atiende lo suyo (/projects/…) y el kit común (/kit/…), y solo borra sus propias cachés («projects-…»):
 // la dirección la comparten las demás apps del Lab. La lista de proyectos no pasa por aquí (va a la API de
 // GitHub y a la copia del dispositivo, yv-projects-copia). Al añadir un archivo, ponerlo en ARCHIVOS y subir CACHE.
-const CACHE = "projects-v1";
+const CACHE = "projects-v2";
 const BASE = new URL("./", self.registration.scope).pathname;
 const ARCHIVOS = ["./", "index.html", "css/projects.css", "js/projects.js", "img/projects.svg", "/kit/kit.css", "/kit/kit.js"];
 const nuestro = (p) => p.startsWith(BASE) || p.startsWith("/kit/");

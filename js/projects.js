@@ -365,6 +365,16 @@ $("#dt-borrar").addEventListener("click", () => {
   $("#d-datos").close(); data = null; salir("", true);
 });
 
+/* --- inicio: al recargar y al pulsar el logo, la lista vuelve arriba, sin búsqueda ni filtros
+   (la vista Tarjetas/Lista y la forma de agrupar se mantienen: son preferencias). --- */
+function irAlInicio(suave) {
+  Object.keys(filtros).forEach((k) => (filtros[k] = "")); vista.q = ""; $("#q").value = "";
+  if (data) pintar();
+  scrollTo({ top: 0, behavior: suave ? "smooth" : "auto" });
+}
+if ("scrollRestoration" in history) history.scrollRestoration = "manual"; // el navegador no devuelve a donde estabas
+$("#b-inicio").addEventListener("click", (e) => { e.preventDefault(); irAlInicio(true); });
+
 /* --- filtros y búsqueda --- */
 document.addEventListener("click", (e) => {
   const c = e.target.closest("[data-f]");
