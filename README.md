@@ -12,12 +12,20 @@ De momento es de uso privado: hay que entrar con una clave de GitHub. Cuando est
 
 | Qué | Dónde |
 |---|---|
-| La app (este repositorio, público) | `index.html` + `img/`. GitHub Pages la publica desde la raíz de `main` en `/projects/` |
+| La app (este repositorio, público) | `index.html` (estructura), `css/projects.css` (estilos), `js/projects.js` (la app, script normal), `sw.js` (sin conexión) e `img/`. GitHub Pages la publica desde la raíz de `main` en `/projects/` |
 | Los datos (privado) | `proyectos.json` en `youniverseslab/projects-datos`. La app lo lee y lo guarda con la API de GitHub |
-| Estilos | Usa `/estilos.css` de la web principal del Lab (repositorio `youniverseslab.github.io`), como el editor y el convertidor |
+| Estilos | Propios, en `css/projects.css`. Colores y modo claro/oscuro del **kit común** `/kit/` de la web principal (con valores de respaldo: funciona también sin el kit). Desde el 20/12/2026 ya no usa `/estilos.css` (se comprobó regla a regla qué usaba y se compararon capturas píxel a píxel) |
+| Copia en el dispositivo | `yv-projects-copia` en el navegador: la última lista y los cambios sin subir. Entra sola en la copia de seguridad `/copia` (la clave no) |
 | Copia de seguridad | `/copia` de la web principal trae `proyectos.json` si en el navegador hay clave de PROjects (la clave nunca se copia) |
 
 Separado de la web principal el 20/12/2026 (antes era `projects.html` dentro de ella).
+
+## Sin conexión, clave y datos
+
+- **Sin conexión:** `sw.js` guarda la app y el kit (caché `projects-vN`; solo atiende `/projects/` y `/kit/`, y solo borra sus propias cachés). Al añadir o renombrar un archivo, ponerlo en `ARCHIVOS` de `sw.js` y subir `CACHE`. La lista abre desde la copia del dispositivo; lo que se cambie sin internet se queda ahí y se une con GitHub al pulsar «Guardar cambios».
+- **Si la clave falla o caduca:** no se pierde nada; pide una clave nueva y los cambios siguen en el dispositivo. «Salir» sí borra la clave y la copia de este dispositivo (pregunta si hay cambios sin subir).
+- **Datos:** botón arriba. Exportar la lista a JSON e importar una (sustituye la actual; con GitHub se sube al guardar).
+- **Sin cuenta** (para la versión pública): «Usar sin cuenta» en la pantalla de entrada. La lista vive solo en el navegador (`yv-projects-fuente` = `local`), se guarda sola, empieza con las ramas Personal, Trabajo y Otros, y se puede exportar e importar. Para volver a la pantalla de entrada: «Datos» → «Borrar la lista de este navegador».
 
 ## Cómo se entra
 
@@ -66,11 +74,12 @@ El resto del formato está en el README de `projects-datos`.
 
 ## Hacia la versión pública (pendiente)
 
-1. Datos en el dispositivo de cada persona (IndexedDB), con **exportar e importar** JSON; GitHub como sincronización opcional (la de ahora).
-2. Estilos propios o el kit común `/kit/` en lugar de `/estilos.css` entero.
-3. Inglés, ayuda de primera vez y textos revisados.
-4. Funcionar sin conexión (service worker con caché propia `projects-…`).
-5. Ojo: todas las apps de `youniverseslab.github.io` comparten el almacenamiento del navegador; una clave de GitHub guardada ahí la podría leer cualquier app de esa dirección. Con dominio propio o datos solo locales deja de importar.
+1. ✅ Datos en el dispositivo sin cuenta, con exportar e importar JSON; GitHub como opción (la del Lab). (20/12)
+2. ✅ Estilos propios con el kit común `/kit/`. (20/12)
+3. ✅ Funciona sin conexión. (20/12)
+4. Inglés, ayuda de primera vez y textos revisados.
+5. Pasar de una lista sin cuenta a GitHub (y al revés) sin perderla; hoy se hace exportando e importando.
+6. Ojo: todas las apps de `youniverseslab.github.io` comparten el almacenamiento del navegador; una clave de GitHub guardada ahí la podría leer cualquier app de esa dirección. Con dominio propio o datos solo locales deja de importar.
 
 ## Para otro chat que retome PROjects
 
