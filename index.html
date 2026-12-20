@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PROjects · YOUNIVERSES</title>
+<script>(function(){var t;try{t=localStorage.getItem("yv-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-lang","es")})();</script>
+<link rel="icon" href="img/projects.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilos.css">
+<style>
+body{padding-bottom:90px}
+.org{max-width:1200px;margin:0 auto;padding:1.2rem 1rem 2rem}
+.org-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem}
+.org-top h1{margin:0;line-height:1}
+.pj-logo{display:inline-flex;align-items:center;gap:.35rem;color:var(--ink)}
+.pj-sim{width:42px;height:44px;flex:none}
+.pj-txt{font-size:1.35rem;font-weight:300;letter-spacing:.16em;line-height:1}
+.pj-txt b{font-weight:700;color:var(--violet)}
+.org .btn{font:inherit;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:.42rem .75rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}
+.org .btn:hover{border-color:var(--violet)}
+.org .btn.prim{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
+.org .btn.del{color:#C0392B}
+.org .btn:disabled{opacity:.5;cursor:default}
+.acc{display:flex;gap:.4rem;flex-wrap:wrap}
+.org input,.org select,.org textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--panel,#fff);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;width:100%;box-sizing:border-box}
+.org textarea{min-height:90px;resize:vertical}
+.org input:focus,.org select:focus,.org textarea:focus{outline:none;border-color:var(--violet)}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:1.6rem;align-items:start;margin-top:.9rem}
+.principal{min-width:0}
+.principal #q{height:42px;border-radius:12px}
+.lateral{position:sticky;top:1rem;display:flex;flex-direction:column;gap:.5rem}
+.org .lateral select{width:100%;height:40px;border-radius:12px;padding:0 1.7rem 0 .8rem;font-size:.88rem;color:var(--ink);-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238B8A9E' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center;background-size:10px 6px;cursor:pointer}
+.org .lateral select.activo{border-color:var(--violet);color:var(--violet);font-weight:600}
+.resumen{display:flex;flex-direction:column;gap:.15rem;margin-top:.4rem;padding-top:.6rem;border-top:1px solid var(--line);font-size:.88rem}
+.resumen button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.6rem;color:var(--muted);padding:.42rem .7rem;border-radius:10px;white-space:nowrap}
+.resumen button b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.resumen button:hover{background:var(--soft)}
+.resumen button.on{background:var(--soft);color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet)}
+.resumen button.on b{color:var(--violet)}
+.resumen .sep{height:1px;background:var(--line);margin:.3rem .2rem}
+.est-archivado{background:#EEE;color:#888;text-decoration:line-through}
+[data-theme=dark] .est-archivado{background:#232323;color:#888}
+.gr-cab{display:flex;gap:.35rem;align-items:center;margin:1rem 0 .45rem}
+.gr-cab:first-child{margin-top:0}
+.gr-cab input{flex:1;font-weight:700;font-size:.85rem;color:var(--muted);background:transparent;border-color:transparent}
+.gr-cab input:hover,.gr-cab input:focus{border-color:var(--line);color:var(--ink)}
+.rama{margin-top:2rem}
+.rama>h2{font-size:1.25rem;margin:0 0 .2rem;display:flex;gap:.55rem;align-items:baseline;padding-bottom:.45rem;border-bottom:2px solid var(--line)}
+.rama>h2 small{color:var(--muted);font-weight:400;font-size:.85rem}
+.rama .grupo{margin-top:1rem}
+.rama .grupo h2{font-size:.92rem;color:var(--muted);text-transform:none}
+.grupo{margin-top:1.4rem}
+.grupo h2{font-size:1rem;margin:0 0 .6rem;display:flex;gap:.5rem;align-items:baseline}
+.grupo h2 small{color:var(--muted);font-weight:400;font-size:.82rem}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.7rem}
+.tj{all:unset;box-sizing:border-box;min-width:0;overflow:hidden;cursor:pointer;display:grid;gap:.35rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--panel,#fff);transition:border-color .15s}
+.tj:hover,.tj:focus-visible{border-color:var(--violet)}
+.tj .fila{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.tj>*{min-width:0}.tj .fila:first-child{flex-wrap:nowrap;align-items:flex-start}.tj .fila:first-child .pri{margin-top:.42rem}.tj b{font-size:.98rem;flex:1;min-width:0}
+.tj .sig{font-size:.86rem;color:var(--ink);opacity:.85}
+.tj .sig::before{content:"→ ";color:var(--violet);font-weight:700}
+.tj .red{flex:none;display:inline-flex;color:var(--muted);padding:.15rem;border-radius:6px}
+.tj .red:hover{color:var(--violet);background:var(--soft)}
+.tj .ir{flex:none;font-size:.8rem;font-weight:600;color:var(--violet);text-decoration:none;padding:.1rem .45rem;border-radius:8px}
+.tj .ir:hover{background:var(--soft)}
+.tj .donde{min-width:0;flex:1;font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.est{font-size:.72rem;font-weight:600;border-radius:999px;padding:.12rem .5rem;white-space:nowrap}
+.est-idea{background:#ECE9F7;color:#5B4BB7}.est-desarrollo{background:#E3F0FC;color:#1F6FB2}.est-pulir{background:#FDF1D8;color:#9A6400}.est-estable{background:#E2F4E8;color:#23794A}.est-pausado{background:#EEE;color:#666}
+[data-theme=dark] .est-idea{background:#2E2950;color:#C7BDFF}[data-theme=dark] .est-desarrollo{background:#1C3247;color:#9CCBF5}[data-theme=dark] .est-pulir{background:#3D3015;color:#F2C46B}[data-theme=dark] .est-estable{background:#173524;color:#8FD9AC}[data-theme=dark] .est-pausado{background:#2A2A2A;color:#AAA}
+.pri{width:.6rem;height:.6rem;border-radius:50%;flex:none}
+.pri-alta{background:#E0457B}.pri-media{background:#E6A23C}.pri-baja{background:var(--line)}
+.ide{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.08rem .45rem}
+.vacio{color:var(--muted);font-size:.9rem;padding:1rem 0}
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(620px,94vw);background:var(--panel,#fff);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+[data-theme=dark] dialog input,[data-theme=dark] dialog select,[data-theme=dark] dialog textarea{background:#0E0F18}
+dialog::backdrop{background:rgba(10,10,20,.45)}
+.dlg{padding:1.1rem 1.2rem}
+.dlg h3{margin:0 0 .8rem;font-size:1.1rem}
+.dlg label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
+.dlg .dos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.dlg .pie{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.gr-fila{display:flex;gap:.35rem;align-items:center;margin-bottom:.45rem}
+.gr-fila input{flex:1}
+.gr-fila select{width:auto;flex:none}
+.gr-rama{margin:.9rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.gr-rama:first-child{margin-top:0}
+#gr-lista{max-height:60vh;overflow:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel,#fff);border-top:1px solid var(--line);padding:.75rem 1rem;display:flex;justify-content:center;z-index:5}
+.bar[hidden]{display:none}
+.bar>div{max-width:1000px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#estado{font-size:.88rem;color:var(--muted)}
+.login{max-width:440px;margin:10vh auto;padding:0 1.2rem}
+.login .caja{border:1px solid var(--line);border-radius:16px;padding:1.2rem;background:var(--panel,#fff)}
+.login p{color:var(--muted);font-size:.9rem}
+@media(max-width:820px){.cuerpo{grid-template-columns:1fr;gap:.6rem}.lateral{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem}.org .lateral select{padding:0 1.4rem 0 .6rem;background-position:right .5rem center;font-size:.84rem}.resumen{grid-column:1/-1;flex-direction:row;overflow-x:auto;scrollbar-width:none;border-top:0;padding-top:0;margin:0 -1rem 0 0}.resumen::-webkit-scrollbar{display:none}.resumen button{flex:none;gap:.35rem}.resumen .sep{width:1px;height:auto;margin:.3rem .2rem}}
+@media(max-width:560px){.dlg .dos{grid-template-columns:1fr 1fr}}
+
+/* --- ficha con pestañas --- */
+dialog#d-proy{width:min(720px,94vw);height:min(680px,88vh);height:min(680px,88dvh);max-height:none;overflow:hidden}
+.fi{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding-bottom:.9rem}
+.fi-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.fi-cab h3{margin:0 0 .5rem}
+.fi-chips{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.fi-tabs{display:flex;gap:.2rem;border-bottom:1px solid var(--line);margin:0 -1.2rem;padding:0 1.2rem;overflow-x:auto;scrollbar-width:none;flex:none}
+.fi-tabs::-webkit-scrollbar{display:none}
+.fi-tabs button{all:unset;cursor:pointer;flex:none;font-size:.88rem;padding:.55rem .7rem;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;gap:.35rem;align-items:center}
+.fi-tabs button:hover{color:var(--ink)}
+.fi-tabs button:focus-visible{outline:2px solid var(--violet);outline-offset:-2px;border-radius:6px}
+.fi-tabs button[aria-selected=true]{color:var(--violet);border-bottom-color:var(--violet);font-weight:600}
+.fi-tabs button.vacia{opacity:.55}
+.fi-tabs small{font-size:.72rem;color:var(--muted);font-weight:400}
+.fi-cuerpo{overflow-y:scroll;scrollbar-gutter:stable;flex:1;min-height:0;padding:1rem .4rem .2rem 0;margin-right:-.6rem;scrollbar-color:var(--line) transparent}
+.fi-cuerpo::-webkit-scrollbar{width:10px}.fi-cuerpo::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:2px solid var(--panel,#fff)}.fi-cuerpo::-webkit-scrollbar-thumb:hover{background:var(--violet)}
+.fi-pan[hidden]{display:none}
+.fi.leer .fi-edi,.fi.leer .fi-edi-pie,.fi.leer #b-cancelar,.fi.leer #b-hecho{display:none}
+.fi.editar .fi-ver,.fi.editar .fi-ver-pie,.fi.editar #b-editar,.fi.editar #b-cerrar{display:none}
+.fi-dato{margin-bottom:.9rem}
+.fi-dato>span{display:block;font-size:.76rem;color:var(--muted);margin-bottom:.15rem}
+.fi-dato p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.fi-sig{font-size:1.02rem;font-weight:600}
+.fi-sig::before{content:"→ ";color:var(--violet)}
+.fi-links{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.fi-links a{color:var(--violet);font-weight:600;text-decoration:none;font-size:.9rem}
+.fi-links a.red{color:var(--muted);display:inline-flex}
+.fi-mini{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.fi-mini li::before{content:"○ ";color:var(--violet)}
+.fi-sub{font-size:.8rem;color:var(--muted);margin:.4rem 0 .5rem}
+.fi-vacio{color:var(--muted);font-size:.9rem;margin:.2rem 0 .8rem}
+.val{display:grid;gap:.4rem;max-width:380px}
+.val div{display:grid;grid-template-columns:8.5rem 1fr 1.4rem;align-items:center;gap:.6rem;font-size:.86rem}
+.val i{display:flex;gap:3px}
+.val i b{height:8px;flex:1;border-radius:4px;background:var(--line)}
+.val i b.on{background:var(--violet)}
+.val em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.val .tot{font-weight:700}
+.nota{font-size:.72rem;font-weight:700;border-radius:999px;padding:.12rem .45rem;background:var(--soft);color:var(--violet);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog{font-size:.74rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fi-add{display:flex;gap:.4rem;margin:.6rem 0}
+.fi-add.col{flex-direction:column;align-items:flex-end;margin-top:0}
+.fi-add input{flex:1;min-width:0}
+.fi-add textarea{min-height:64px}
+.fi-ayuda{font-size:.76rem;color:var(--muted);margin:.2rem 0 0}
+.ta{display:flex;gap:.55rem;align-items:flex-start;padding:.45rem .1rem;border-bottom:1px solid var(--line)}
+.ta:last-child{border-bottom:0}
+.ta input[type=checkbox]{width:1.1rem;height:1.1rem;margin:.15rem 0 0;flex:none;accent-color:var(--violet);padding:0}
+.ta label{all:unset;flex:1;cursor:pointer;line-height:1.45;overflow-wrap:anywhere}
+.ta.hecha label{color:var(--muted);text-decoration:line-through}
+.ta .t-txt{flex:1}
+.ta .btn{padding:.3rem .5rem;flex:none}
+.fi-prog{font-size:.8rem;color:var(--muted);margin:0 0 .4rem}
+.ent{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.ent:last-child{border-bottom:0}
+.ent time{display:block;font-size:.76rem;color:var(--violet);font-weight:600;margin-bottom:.2rem}
+.ent p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.ent.notas{background:var(--soft);border-radius:12px;padding:.7rem .8rem;border:0;margin-bottom:.4rem}
+.ent.notas time{color:var(--muted)}
+.en-edi{display:grid;grid-template-columns:9.5rem 1fr auto;gap:.4rem;align-items:start;margin-bottom:.5rem}
+.en-edi textarea{min-height:60px}
+.dc{display:flex;gap:.5rem;align-items:center;padding:.5rem .1rem;border-bottom:1px solid var(--line)}
+.dc:last-child{border-bottom:0}
+.dc a{color:var(--violet);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.dc small{color:var(--muted);font-size:.76rem;overflow-wrap:anywhere}
+.dc input{flex:1;min-width:0}
+.fi .pie{border-top:1px solid var(--line);margin:0 -1.2rem;padding:.8rem 1.2rem 0;flex:none;align-items:center}
+.fi-fecha{font-size:.78rem;color:var(--muted)}
+.fi-edi-pie,.fi-ver-pie{margin-right:auto}
+@media(max-width:560px){dialog#d-proy{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}.fi{height:100%}.val div{grid-template-columns:7.5rem 1fr 1.4rem}.en-edi{grid-template-columns:1fr auto}.en-edi textarea{grid-column:1/-1;grid-row:2}.fi-add.doble{flex-wrap:wrap}.fi-add.doble input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<section class="login org" id="v-login" hidden>
+  <div class="caja">
+    <h1 style="margin:0 0 .6rem"><span class="pj-logo" role="img" aria-label="PROjects"><svg class="pj-sim" viewBox="0 0 132 140" aria-hidden="true"><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 1 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/></g><circle cx="66" cy="70" r="32" fill="#6C5CE7"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M52 58h28"/><path d="M52 70h28"/><path d="M52 82h18"/></g><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 0 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/><circle cx="37.3248" cy="-9.856" r="4.48" fill="currentColor"/></g></svg><span class="pj-txt"><b>PRO</b>JECTS</span></span></h1>
+    <p>Tus proyectos, guardados en el repositorio privado <b>youniverseslab/projects-datos</b>. Entra con tu clave de GitHub (permiso de escritura en «Contents» para ese repositorio).</p>
+    <form id="f-login">
+      <input type="text" name="username" value="youniverseslab" autocomplete="username" hidden>
+      <label style="display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;color:var(--muted)">Clave de acceso de GitHub<input type="password" id="clave" required placeholder="github_pat_…" autocomplete="current-password"></label>
+      <p id="msg-login" role="alert" style="color:#C0392B"></p>
+      <button class="btn prim" type="submit" id="b-entrar">Entrar</button>
+    </form>
+  </div>
+</section>
+
+<main class="org" id="v-app" hidden>
+  <div class="org-top">
+    <h1><span class="pj-logo" role="img" aria-label="PROjects"><svg class="pj-sim" viewBox="0 0 132 140" aria-hidden="true"><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 1 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/></g><circle cx="66" cy="70" r="32" fill="#6C5CE7"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M52 58h28"/><path d="M52 70h28"/><path d="M52 82h18"/></g><g transform="translate(66 70) rotate(-18)"><path d="M -51.84 0 A 51.84 14.08 0 0 0 51.84 0" fill="none" stroke="currentColor" stroke-width="4.16" stroke-linecap="round"/><circle cx="37.3248" cy="-9.856" r="4.48" fill="currentColor"/></g></svg><span class="pj-txt"><b>PRO</b>JECTS</span></span></h1>
+    <div class="acc"><button class="btn prim" id="b-nuevo" type="button">+ Proyecto</button><button class="btn" id="b-grupos" type="button">Ramas y grupos</button><button class="btn" id="b-salir" type="button">Salir</button></div>
+  </div>
+  <div class="cuerpo">
+    <div class="principal">
+      <input id="q" type="search" placeholder="Buscar en nombres, tareas, diario, ideas…" autocomplete="off">
+      <div id="lista"></div>
+    </div>
+    <aside class="lateral" aria-label="Filtros">
+      <select id="f-identidad" aria-label="Rama"></select>
+      <select id="f-prioridad" aria-label="Prioridad"></select>
+      <select id="agrupar" aria-label="Agrupar por"><option value="grupo">Por grupo</option><option value="estado">Por estado</option><option value="prioridad">Por prioridad</option><option value="identidad">Por rama</option><option value="valoracion">Por valoración</option></select>
+      <div class="resumen" id="resumen" role="toolbar" aria-label="Filtrar por estado"></div>
+    </aside>
+  </div>
+</main>
+
+<div class="bar" id="v-bar" hidden><div><span id="estado">Todo guardado</span><button class="btn prim" id="b-guardar" type="button" disabled>Guardar cambios</button></div></div>
+
+<dialog id="d-proy" aria-labelledby="d-titulo"><div class="dlg org fi">
+  <div class="fi-cab">
+    <h3 id="d-titulo">Proyecto</h3>
+    <div class="fi-chips" id="fi-chips"></div>
+  </div>
+  <div class="fi-tabs" role="tablist" aria-label="Apartados de la ficha" id="fi-tabs"></div>
+  <form class="fi-cuerpo" id="f-proy" method="dialog" novalidate>
+    <section class="fi-pan" data-pan="resumen" role="tabpanel">
+      <div class="fi-ver" id="ver-resumen"></div>
+      <div class="fi-edi">
+        <label>Nombre<input name="nombre" required></label>
+        <div class="dos">
+          <label style="grid-column:1/-1">Rama y grupo<select name="grupo"></select></label>
+          <label>Estado<select name="estado"></select></label>
+          <label>Prioridad<select name="prioridad"></select></label>
+        </div>
+        <label>Siguiente paso<input name="siguiente" placeholder="Lo próximo que hay que hacer"><small id="sig-aviso" hidden>Sale solo de la primera tarea pendiente (pestaña Tareas).</small></label>
+        <label>Dónde está<input name="donde" placeholder="Repositorio, dirección o «Fuera de GitHub»"></label>
+        <label>Enlace a su página<input name="url" type="url" placeholder="https://…"></label>
+        <div class="dos">
+          <label>Instagram<input name="instagram" type="url" placeholder="https://instagram.com/…"></label>
+          <label>YouTube<input name="youtube" type="url" placeholder="https://youtube.com/@…"></label>
+        </div>
+      </div>
+    </section>
+    <section class="fi-pan" data-pan="idea" role="tabpanel">
+      <div class="fi-ver" id="ver-idea"></div>
+      <div class="fi-edi">
+        <label>Qué es<textarea name="i-que" placeholder="La idea en dos o tres frases"></textarea></label>
+        <label>Qué problema resuelve<textarea name="i-problema"></textarea></label>
+        <label>Para quién<textarea name="i-publico"></textarea></label>
+        <label>Qué la diferencia<textarea name="i-diferencia"></textarea></label>
+        <label>Competencia<textarea name="i-competencia" placeholder="Qué existe ya y en qué se queda corto"></textarea></label>
+        <p class="fi-sub">Valoración (1 a 5)</p>
+        <div class="dos" id="edi-val"></div>
+      </div>
+    </section>
+    <section class="fi-pan" data-pan="tareas" role="tabpanel">
+      <div id="lst-tareas"></div>
+      <div class="fi-add"><input id="add-tarea" placeholder="Nueva tarea" aria-label="Nueva tarea"><button class="btn" type="button" id="b-add-tarea">Añadir</button></div>
+    </section>
+    <section class="fi-pan" data-pan="diario" role="tabpanel">
+      <div class="fi-add col"><textarea id="add-diario" placeholder="¿Qué ha pasado hoy con este proyecto?" aria-label="Nueva entrada del diario"></textarea><button class="btn" type="button" id="b-add-diario">Añadir al diario</button></div>
+      <div id="lst-diario"></div>
+    </section>
+    <section class="fi-pan" data-pan="docs" role="tabpanel">
+      <div id="lst-docs"></div>
+      <div class="fi-add doble"><input id="add-doc-n" placeholder="Nombre" aria-label="Nombre del documento"><input id="add-doc-e" placeholder="Enlace o ruta (ideas/…)" aria-label="Enlace o ruta"><button class="btn" type="button" id="b-add-doc">Añadir</button></div>
+      <p class="fi-ayuda">Las rutas como <code>ideas/archivo.txt</code> abren el archivo en el repositorio privado projects.</p>
+    </section>
+  </form>
+  <div class="pie">
+    <div class="acc fi-edi-pie"><button class="btn" type="button" data-mov="-1" aria-label="Subir">↑</button><button class="btn" type="button" data-mov="1" aria-label="Bajar">↓</button><button class="btn del" type="button" id="b-borrar">Borrar</button></div>
+    <div class="acc fi-ver-pie"><span class="fi-fecha" id="fi-fecha"></span></div>
+    <div class="acc"><button class="btn" type="button" id="b-cancelar">Cancelar</button><button class="btn" type="button" id="b-editar">Editar</button><button class="btn prim" type="button" id="b-hecho">Hecho</button><button class="btn prim" type="button" id="b-cerrar">Cerrar</button></div>
+  </div>
+</div></dialog>
+
+<dialog id="d-grupos"><div class="dlg org">
+  <h3>Ramas y grupos</h3>
+  <div id="gr-lista"></div>
+  <div class="pie"><div class="acc"><button class="btn" type="button" id="gr-nuevo">+ Grupo</button><button class="btn" type="button" id="rama-nueva">+ Rama</button></div><button class="btn prim" type="button" id="gr-hecho">Hecho</button></div>
+</div></dialog>
+
+<script>
+(() => {
+"use strict";
+const REPO = "youniverseslab/projects-datos", BRANCH = "main", FILE = "proyectos.json";
+const API = "https://api.github.com/repos/" + REPO + "/contents/", SKEY = "yv-projects-token";
+const ESTADOS = [["idea", "Idea"], ["desarrollo", "En desarrollo"], ["pulir", "Pulir"], ["estable", "Estable"], ["pausado", "En pausa"], ["archivado", "Archivado"]];
+// orden de los botones del lateral
+const ORDEN_FILTRO = ["estable", "pulir", "desarrollo", "idea", "pausado", "archivado"];
+const PRIORIDADES = [["alta", "Alta"], ["media", "Media"], ["baja", "Baja"]];
+// Ramas por defecto (se guardan en la lista y se pueden renombrar, añadir y quitar)
+const RAMAS_BASE = [["lab", "YOUNIVERSES Lab"], ["diosdepiloto", "diosdepiloto Dev"], ["yiouyi", "yiouyi"], ["otros", "Otros"]];
+const RAMAS = () => (data && data.ramas && data.ramas.length ? data.ramas.map((r) => [r.id, r.nombre]) : RAMAS_BASE);
+const ramaDe = (gid) => ((data.grupos.find((g) => g.id === gid) || {}).rama) || "lab";
+const nombreDe = (lista, v) => (lista.find((x) => x[0] === v) || [v, v])[1];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const hoy = () => new Date().toISOString().slice(0, 10);
+let token = null, sha = null, data = null, guardado = "", editando = null;
+const filtros = { identidad: "", estado: "", prioridad: "" };
+let vista = { q: "", agrupar: "grupo" };
+try { token = localStorage.getItem(SKEY); vista.agrupar = localStorage.getItem("yv-projects-agrupar") || "grupo"; } catch {}
+
+const gh = (method, path, body) => fetch(API + path, { method, cache: "no-store",
+  headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+  body: body ? JSON.stringify(body) : undefined }).then(async (r) => {
+  if (r.status === 401) { salir("La clave no es válida o ha caducado."); throw new Error("Clave no válida"); }
+  const j = await r.json().catch(() => null); if (!r.ok) { const e = new Error((j && j.message) || "Error " + r.status); e.status = r.status; throw e; } return j; });
+const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+const unb64 = (b) => decodeURIComponent(escape(atob(String(b).replace(/\s/g, ""))));
+
+function salir(msg) { try { localStorage.removeItem(SKEY); } catch {} token = null; $("#v-app").hidden = $("#v-bar").hidden = true; $("#v-login").hidden = false; $("#msg-login").textContent = msg || ""; }
+function estado(t) { $("#estado").textContent = t; }
+function cambiado() { const sucio = JSON.stringify(data) !== guardado; $("#b-guardar").disabled = !sucio; estado(sucio ? "Cambios sin guardar" : "Todo guardado"); }
+
+function selector(id, clave, lista, todos) {
+  const el = $(id);
+  el.innerHTML = `<option value="">${todos}</option>` + lista.map(([v, l]) => `<option value="${v}"${filtros[clave] === v ? " selected" : ""}>${l}</option>`).join("");
+  el.value = filtros[clave]; el.classList.toggle("activo", !!filtros[clave]);
+}
+const ICONOS = {
+  instagram: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9.2v5.6l4.8-2.8z" fill="var(--panel,#fff)"/></svg>',
+};
+function tarjeta(p) {
+  const i = data.proyectos.indexOf(p);
+  const url = /^https?:\/\//.test(p.url || "") ? p.url : "";
+  const ok = (u) => /^https?:\/\//.test(u || "");
+  const redes = Object.entries(p.redes || {}).filter(([k, u]) => ICONOS[k] && ok(u))
+    .map(([k, u]) => `<a class="red" href="${esc(u)}" target="_blank" rel="noopener" title="${k === "instagram" ? "Instagram" : "YouTube"}" aria-label="${k === "instagram" ? "Instagram" : "YouTube"}">${ICONOS[k]}</a>`).join("");
+  return `<div class="tj" role="button" tabindex="0" data-i="${i}">
+    <span class="fila"><span class="pri pri-${esc(p.prioridad)}" title="Prioridad ${esc(nombreDe(PRIORIDADES, p.prioridad))}"></span><b>${esc(p.nombre)}</b>${notaTotal(p) ? `<span class="nota" title="Valoración">${notaTotal(p)}/20</span>` : ""}<span class="est est-${esc(p.estado)}">${esc(nombreDe(ESTADOS, p.estado))}</span></span>
+    ${p.siguiente && p.siguiente !== "—" ? `<span class="sig">${esc(p.siguiente)}</span>` : ""}
+    <span class="fila"><span class="ide">${esc(p.identidad === "lab" && nombreDe(RAMAS(), "lab") === "YOUNIVERSES Lab" ? "Lab" : nombreDe(RAMAS(), p.identidad))}</span><span class="donde">${esc(p.donde)}</span>${(p.tareas || []).length ? `<span class="prog" title="Tareas hechas">${p.tareas.filter((t) => t.hecha).length}/${p.tareas.length} tareas</span>` : ""}${redes}${url ? `<a class="ir" href="${esc(url)}" target="_blank" rel="noopener" title="Abrir ${esc(url)}">Abrir ↗</a>` : ""}</span>
+  </div>`;
+}
+function pintar() {
+  selector("#f-identidad", "identidad", RAMAS(), "Rama");
+  selector("#f-prioridad", "prioridad", PRIORIDADES, "Prioridad");
+  $("#agrupar").value = vista.agrupar;
+  const ps = data.proyectos;
+  const base = filtros.identidad ? ps.filter((p) => p.identidad === filtros.identidad) : ps;
+  const vivos = base.filter((p) => p.estado !== "archivado");
+  const cuenta = (k, v) => base.filter((p) => p[k] === v).length;
+  const bt = (clave, v, n, l) => `<button type="button" class="${filtros[clave] === v ? "on" : ""}" data-f="${clave}" data-v="${v}" aria-pressed="${filtros[clave] === v}"><b>${n}</b>${l}</button>`;
+  const bt2 = (clave, v, n, l) => `<button type="button" class="${filtros[clave] === v ? "on" : ""}" data-f="${clave}" data-v="${v}" aria-pressed="${filtros[clave] === v}"><span>${l}</span><b>${n}</b></button>`;
+  $("#resumen").innerHTML = bt2("prioridad", "alta", vivos.filter((p) => p.prioridad === "alta").length, "Prioridad alta") + '<span class="sep"></span>'
+    + bt2("estado", "", vivos.length, "Todos") + ORDEN_FILTRO.map((v) => bt2("estado", v, cuenta("estado", v), nombreDe(ESTADOS, v))).join("");
+  const q = vista.q.toLowerCase();
+  const vis = ps.filter((p) => Object.entries(filtros).every(([k, v]) => !v || p[k] === v) &&
+    (filtros.estado === "archivado" || p.estado !== "archivado") &&
+    (!q || [p.nombre, p.siguiente, p.notas, p.donde, ...Object.values(p.idea || {}), ...(p.tareas || []).map((t) => t.texto), ...(p.diario || []).map((d) => d.texto), ...(p.docs || []).map((d) => d.nombre + " " + d.enlace)].join(" ").toLowerCase().includes(q)));
+  const seccion = (n, xs) => `<section class="grupo"><h2>${esc(n)} <small>${xs.length}</small></h2><div class="tarjetas">${xs.map(tarjeta).join("")}</div></section>`;
+  let html = "";
+  if (vista.agrupar === "grupo") {
+    for (const [r, rn] of RAMAS()) {
+      const deRama = vis.filter((p) => ramaDe(p.grupo) === r || (!data.grupos.some((g) => g.id === p.grupo) && (p.identidad || "lab") === r));
+      if (!deRama.length) continue;
+      const subs = data.grupos.filter((g) => (g.rama || "lab") === r).map((g) => [g.nombre, deRama.filter((p) => p.grupo === g.id)]);
+      const sueltos = deRama.filter((p) => !data.grupos.some((g) => g.id === p.grupo));
+      if (sueltos.length) subs.push(["Sin grupo", sueltos]);
+      html += `<section class="rama"><h2>${esc(rn)} <small>${deRama.length}</small></h2>${subs.filter(([, xs]) => xs.length).map(([n, xs]) => seccion(n, xs)).join("")}</section>`;
+    }
+  } else {
+    if (vista.agrupar === "valoracion") {
+      const tramo = (p) => { const n = notaTotal(p); return n >= 16 ? "a" : n >= 11 ? "b" : n ? "c" : "d"; };
+      const orden = (xs) => xs.slice().sort((x, y) => notaTotal(y) - notaTotal(x));
+      html = [["a", "16 a 20 · las más fuertes"], ["b", "11 a 15"], ["c", "10 o menos"], ["d", "Sin valorar"]].map(([v, l]) => [l, orden(vis.filter((p) => tramo(p) === v))]).filter(([, xs]) => xs.length).map(([n, xs]) => seccion(n, xs)).join("");
+    } else {
+    const lista = { estado: ESTADOS, prioridad: PRIORIDADES, identidad: RAMAS() }[vista.agrupar];
+    html = lista.map(([v, l]) => [l, vis.filter((p) => p[vista.agrupar] === v)]).filter(([, xs]) => xs.length).map(([n, xs]) => seccion(n, xs)).join("");
+    }
+  }
+  $("#lista").innerHTML = html || '<p class="vacio">No hay proyectos con estos filtros.</p>';
+}
+
+/* --- ficha de un proyecto: pestañas Resumen, Idea, Tareas, Diario y Docs --- */
+const fp = $("#f-proy"), dlg = $("#d-proy"), fi = dlg.querySelector(".fi");
+const opciones = (lista, v) => lista.map(([k, l]) => `<option value="${esc(k)}"${k === v ? " selected" : ""}>${esc(l)}</option>`).join("");
+const PESTANAS = [["resumen", "Resumen"], ["idea", "Idea"], ["tareas", "Tareas"], ["diario", "Diario"], ["docs", "Docs"]];
+const IDEA = [["que", "Qué es"], ["problema", "Qué problema resuelve"], ["publico", "Para quién"], ["diferencia", "Qué la diferencia"], ["competencia", "Competencia"]];
+const VALOR = [["necesidad", "Necesidad real"], ["hueco", "Hueco (poco cubierto)"], ["encaje", "Encaje con los valores"], ["viable", "Viable en el Lab"]];
+const NOTAS_LEGADO = "notas"; // el campo antiguo se conserva y se ve al principio del diario
+let b = null, pestana = "resumen", modo = "leer", antesEditar = null;
+const copia = (o) => JSON.parse(JSON.stringify(o));
+const pendientes = (p) => (p.tareas || []).filter((t) => !t.hecha && t.texto);
+const notaTotal = (p) => { const v = p.valoracion || {}; const ns = VALOR.map(([k]) => +v[k] || 0); return ns.some(Boolean) ? ns.reduce((a, x) => a + x, 0) : 0; };
+const enlaceDoc = (e) => /^https?:\/\//.test(e || "") ? e : (e ? "https://github.com/" + REPO + "/blob/" + BRANCH + "/" + String(e).replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/") : "");
+const fechaBonita = (f) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(f || ""); return m ? `${+m[3]}/${+m[2]}/${m[1]}` : (f || ""); };
+const vacia = (k, p) => ({ resumen: false,
+  idea: !IDEA.some(([c]) => (p.idea || {})[c]) && !notaTotal(p),
+  tareas: !(p.tareas || []).length, diario: !(p.diario || []).length && !p[NOTAS_LEGADO], docs: !(p.docs || []).length })[k];
+const cuentaPestana = (k, p) => k === "tareas" && (p.tareas || []).length ? `${(p.tareas || []).filter((t) => t.hecha).length}/${p.tareas.length}`
+  : k === "diario" && (p.diario || []).length ? String(p.diario.length) : k === "docs" && (p.docs || []).length ? String(p.docs.length) : k === "idea" && notaTotal(p) ? notaTotal(p) + "/20" : "";
+
+function abrir(i, enEdicion) {
+  editando = i; b = copia(data.proyectos[i]); pestana = "resumen";
+  ponerModo(enEdicion ? "editar" : "leer");
+  if (!dlg.open) dlg.showModal();
+}
+function ponerModo(m) {
+  modo = m; fi.classList.toggle("leer", m === "leer"); fi.classList.toggle("editar", m === "editar");
+  if (m === "editar") { antesEditar = copia(b); rellenarForm(); }
+  pintarFicha();
+}
+function pintarFicha() {
+  $("#d-titulo").textContent = b.nombre || "Proyecto nuevo";
+  const nt = notaTotal(b);
+  $("#fi-chips").innerHTML = `<span class="pri pri-${esc(b.prioridad)}" title="Prioridad ${esc(nombreDe(PRIORIDADES, b.prioridad))}"></span><span class="est est-${esc(b.estado)}">${esc(nombreDe(ESTADOS, b.estado))}</span>${nt ? `<span class="nota" title="Valoración">${nt}/20</span>` : ""}`;
+  $("#fi-tabs").innerHTML = PESTANAS.map(([k, l]) => { const c = cuentaPestana(k, b);
+    return `<button type="button" role="tab" id="tab-${k}" aria-controls="pan-${k}" aria-selected="${k === pestana}" tabindex="${k === pestana ? 0 : -1}" data-tab="${k}" class="${modo === "leer" && vacia(k, b) ? "vacia" : ""}">${l}${c ? ` <small>${esc(c)}</small>` : ""}</button>`; }).join("");
+  fp.querySelectorAll(".fi-pan").forEach((s) => { s.id = "pan-" + s.dataset.pan; s.setAttribute("aria-labelledby", "tab-" + s.dataset.pan); s.hidden = s.dataset.pan !== pestana; });
+  $("#fi-fecha").textContent = b.actualizado ? "Actualizado el " + fechaBonita(b.actualizado) : "";
+  $("#sig-aviso").hidden = !pendientes(b).length; fp.siguiente.disabled = !!pendientes(b).length;
+  if (pendientes(b).length) fp.siguiente.value = pendientes(b)[0].texto;
+  verResumen(); verIdea(); verTareas(); verDiario(); verDocs();
+}
+function verResumen() {
+  const p = b, ok = (u) => /^https?:\/\//.test(u || "");
+  const redes = Object.entries(p.redes || {}).filter(([k, u]) => ICONOS[k] && ok(u)).map(([k, u]) => `<a class="red" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${k === "instagram" ? "Instagram" : "YouTube"}">${ICONOS[k]}</a>`).join("");
+  const todas = pendientes(p), sig = todas.length ? todas[0].texto : p.siguiente, pend = todas.slice(1, 4), ult = (p.diario || [])[0];
+  const grupo = (data.grupos.find((g) => g.id === p.grupo) || {}).nombre || "Sin grupo";
+  $("#ver-resumen").innerHTML =
+    (sig && sig !== "—" ? `<div class="fi-dato"><span>Siguiente paso</span><p class="fi-sig">${esc(sig)}</p></div>` : "")
+    + `<div class="fi-dato"><span>Rama y grupo</span><p>${esc(nombreDe(RAMAS(), ramaDe(p.grupo)))} · ${esc(grupo)}</p></div>`
+    + (p.donde ? `<div class="fi-dato"><span>Dónde está</span><p>${esc(p.donde)}</p></div>` : "")
+    + (ok(p.url) || redes ? `<div class="fi-dato"><span>Enlaces</span><div class="fi-links">${ok(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir ↗</a>` : ""}${redes}</div></div>` : "")
+    + (pend.length ? `<div class="fi-dato"><span>Después</span><ul class="fi-mini">${pend.map((t) => `<li>${esc(t.texto)}</li>`).join("")}</ul></div>` : "")
+    + (ult ? `<div class="fi-dato"><span>Último en el diario · ${esc(fechaBonita(ult.fecha))}</span><p>${esc(ult.texto)}</p></div>` : "");
+}
+function barras(v) { return VALOR.map(([k, l]) => { const n = +(v || {})[k] || 0; return `<div><span>${l}</span><i aria-hidden="true">${[1, 2, 3, 4, 5].map((x) => `<b class="${x <= n ? "on" : ""}"></b>`).join("")}</i><em>${n || "–"}</em></div>`; }).join(""); }
+function verIdea() {
+  const i = b.idea || {}, nt = notaTotal(b);
+  const txt = IDEA.filter(([k]) => i[k]).map(([k, l]) => `<div class="fi-dato"><span>${l}</span><p>${esc(i[k])}</p></div>`).join("");
+  $("#ver-idea").innerHTML = (txt || '<p class="fi-vacio">Aún no hay nada de la idea. Pulsa «Editar» para describirla.</p>')
+    + (nt ? `<p class="fi-sub">Valoración</p><div class="val">${barras(b.valoracion)}<div class="tot"><span>Total</span><i></i><em>${nt}/20</em></div></div>` : "");
+}
+function verTareas() {
+  const ts = b.tareas || [], hechas = ts.filter((t) => t.hecha).length;
+  $("#lst-tareas").innerHTML = (ts.length ? `<p class="fi-prog">${hechas} de ${ts.length} hechas · la primera pendiente es el siguiente paso</p>` : '<p class="fi-vacio">Sin tareas. La primera que quede pendiente pasará a ser el «siguiente paso».</p>')
+    + ts.map((t, k) => modo === "editar"
+      ? `<div class="ta${t.hecha ? " hecha" : ""}"><input type="checkbox" data-th="${k}" ${t.hecha ? "checked" : ""} aria-label="Hecha"><input class="t-txt" data-tt="${k}" value="${esc(t.texto)}" aria-label="Tarea"><button class="btn" type="button" data-tm="-1" data-k="${k}" aria-label="Subir">↑</button><button class="btn" type="button" data-tm="1" data-k="${k}" aria-label="Bajar">↓</button><button class="btn del" type="button" data-tb="${k}" aria-label="Quitar">✕</button></div>`
+      : `<div class="ta${t.hecha ? " hecha" : ""}"><input type="checkbox" id="ta-${k}" data-th="${k}" ${t.hecha ? "checked" : ""}><label for="ta-${k}">${esc(t.texto)}</label></div>`).join("");
+}
+function verDiario() {
+  const ds = b.diario || [], n = b[NOTAS_LEGADO];
+  $("#lst-diario").innerHTML = modo === "editar"
+    ? `<label>Notas<textarea data-notas>${esc(n || "")}</textarea></label>` + ds.map((d, k) => `<div class="en-edi"><input type="date" data-df="${k}" value="${esc(d.fecha)}" aria-label="Fecha"><button class="btn del" type="button" data-db="${k}" aria-label="Quitar">✕</button><textarea data-dt="${k}" aria-label="Texto">${esc(d.texto)}</textarea></div>`).join("")
+    : (n ? `<div class="ent notas"><time>Notas</time><p>${esc(n)}</p></div>` : "") + ds.map((d) => `<div class="ent"><time datetime="${esc(d.fecha)}">${esc(fechaBonita(d.fecha))}</time><p>${esc(d.texto)}</p></div>`).join("")
+      + (!n && !ds.length ? '<p class="fi-vacio">El diario está vacío.</p>' : "");
+}
+function verDocs() {
+  const ds = b.docs || [];
+  $("#lst-docs").innerHTML = ds.length ? ds.map((d, k) => modo === "editar"
+    ? `<div class="dc"><input data-dn="${k}" value="${esc(d.nombre)}" aria-label="Nombre"><input data-de="${k}" value="${esc(d.enlace)}" aria-label="Enlace o ruta"><button class="btn del" type="button" data-dcb="${k}" aria-label="Quitar">✕</button></div>`
+    : `<div class="dc"><div><a href="${esc(enlaceDoc(d.enlace))}" target="_blank" rel="noopener">${esc(d.nombre || d.enlace)} ↗</a><br><small>${esc(d.enlace)}</small></div></div>`).join("")
+    : '<p class="fi-vacio">Sin documentos. Añade conversaciones de ideas/ o historial/, repos o enlaces.</p>';
+}
+function rellenarForm() {
+  const p = b;
+  fp.nombre.value = p.nombre || ""; fp.siguiente.value = p.siguiente || ""; fp.donde.value = p.donde || ""; fp.url.value = p.url || ""; fp.instagram.value = (p.redes || {}).instagram || ""; fp.youtube.value = (p.redes || {}).youtube || "";
+  fp.grupo.innerHTML = RAMAS().map(([r, rn]) => { const gs = data.grupos.filter((g) => (g.rama || "lab") === r); return gs.length ? `<optgroup label="${esc(rn)}">${opciones(gs.map((g) => [g.id, g.nombre]), p.grupo)}</optgroup>` : ""; }).join("");
+  fp.estado.innerHTML = opciones(ESTADOS, p.estado); fp.prioridad.innerHTML = opciones(PRIORIDADES, p.prioridad);
+  for (const [k] of IDEA) fp["i-" + k].value = (p.idea || {})[k] || "";
+  $("#edi-val").innerHTML = VALOR.map(([k, l]) => `<label>${l}<select data-val="${k}">${opciones([["", "—"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"]], String((p.valoracion || {})[k] || ""))}</select></label>`).join("");
+}
+function leerForm() { // del formulario al borrador
+  const p = b;
+  for (const k of ["nombre", "grupo", "estado", "prioridad", "siguiente", "donde", "url"]) p[k] = fp[k].value.trim();
+  const redes = {}; for (const k of ["instagram", "youtube"]) if (fp[k].value.trim()) redes[k] = fp[k].value.trim();
+  if (Object.keys(redes).length) p.redes = redes; else delete p.redes;
+  const idea = {}; for (const [k] of IDEA) { const v = fp["i-" + k].value.trim(); if (v) idea[k] = v; }
+  p.idea = idea;
+  const val = {}; $("#edi-val").querySelectorAll("[data-val]").forEach((s) => { if (s.value) val[s.dataset.val] = +s.value; });
+  p.valoracion = val;
+}
+function limpiar(p) { // fuera lo vacío, para que la lista no se llene de campos sin nada
+  if (p.tareas) p.tareas = p.tareas.map((t) => ({ texto: String(t.texto || "").trim(), hecha: !!t.hecha })).filter((t) => t.texto);
+  if (p.diario) p.diario = p.diario.map((d) => ({ fecha: d.fecha || hoy(), texto: String(d.texto || "").trim() })).filter((d) => d.texto).sort((x, y) => (y.fecha || "").localeCompare(x.fecha || ""));
+  if (p.docs) p.docs = p.docs.map((d) => ({ nombre: String(d.nombre || "").trim(), enlace: String(d.enlace || "").trim() })).filter((d) => d.nombre || d.enlace);
+  for (const k of ["idea", "valoracion", "redes"]) if (p[k] && !Object.keys(p[k]).length) delete p[k];
+  for (const k of ["tareas", "diario", "docs"]) if (p[k] && !p[k].length) delete p[k];
+  const pend = pendientes(p); if (pend.length) p.siguiente = pend[0].texto;
+  p.identidad = ramaDe(p.grupo);
+  return p;
+}
+function guardarFicha() { // del borrador a la lista
+  if (editando == null || !data.proyectos[editando]) return;
+  const orig = data.proyectos[editando], nuevo = limpiar(b), eraNuevo = !!orig._nuevo;
+  delete nuevo._nuevo;
+  const { actualizado: _a, ...x } = orig, { actualizado: _b, ...y } = nuevo;
+  if (JSON.stringify(x) !== JSON.stringify(y) || eraNuevo) nuevo.actualizado = hoy();
+  data.proyectos[editando] = nuevo; b = copia(nuevo);
+  pintar(); cambiado();
+}
+// pestañas (también con flechas del teclado)
+$("#fi-tabs").addEventListener("click", (e) => { const t = e.target.closest("[data-tab]"); if (!t) return; if (modo === "editar") leerForm(); pestana = t.dataset.tab; pintarFicha(); $("#tab-" + pestana).focus(); });
+$("#fi-tabs").addEventListener("keydown", (e) => { if (!/^Arrow(Left|Right)$|^Home$|^End$/.test(e.key)) return; e.preventDefault();
+  const ks = PESTANAS.map(([k]) => k), i = ks.indexOf(pestana), n = e.key === "Home" ? 0 : e.key === "End" ? ks.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + ks.length) % ks.length;
+  if (modo === "editar") leerForm(); pestana = ks[n]; pintarFicha(); $("#tab-" + pestana).focus(); });
+// añadir en el momento (también en modo lectura)
+const anadir = (lista, obj) => { if (modo === "editar") leerForm(); (b[lista] = b[lista] || []).push(obj); if (modo === "leer") guardarFicha(); pintarFicha(); };
+$("#b-add-tarea").addEventListener("click", () => { const v = $("#add-tarea").value.trim(); if (!v) return; $("#add-tarea").value = ""; anadir("tareas", { texto: v, hecha: false }); $("#add-tarea").focus(); });
+$("#add-tarea").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#b-add-tarea").click(); } });
+$("#b-add-diario").addEventListener("click", () => { const v = $("#add-diario").value.trim(); if (!v) return; $("#add-diario").value = ""; if (modo === "editar") leerForm(); (b.diario = b.diario || []).unshift({ fecha: hoy(), texto: v }); if (modo === "leer") guardarFicha(); pintarFicha(); });
+$("#b-add-doc").addEventListener("click", () => { const n = $("#add-doc-n").value.trim(), e = $("#add-doc-e").value.trim(); if (!n && !e) return; $("#add-doc-n").value = $("#add-doc-e").value = ""; anadir("docs", { nombre: n, enlace: e }); });
+// cambios dentro de las listas
+fp.addEventListener("change", (e) => { const t = e.target;
+  if (t.dataset.th != null) { b.tareas[+t.dataset.th].hecha = t.checked; if (modo === "leer") guardarFicha(); else leerForm(); pintarFicha(); }
+  if (t.dataset.df != null) b.diario[+t.dataset.df].fecha = t.value;
+});
+fp.addEventListener("input", (e) => { const t = e.target, d = t.dataset;
+  if (d.tt != null) b.tareas[+d.tt].texto = t.value;
+  if (d.dt != null) b.diario[+d.dt].texto = t.value;
+  if (d.notas != null) { if (t.value.trim()) b[NOTAS_LEGADO] = t.value; else delete b[NOTAS_LEGADO]; }
+  if (d.dn != null) b.docs[+d.dn].nombre = t.value;
+  if (d.de != null) b.docs[+d.de].enlace = t.value;
+});
+fp.addEventListener("click", (e) => { const t = e.target.closest("button"); if (!t) return; const d = t.dataset; let hizo = true;
+  if (d.tm) { const ts = b.tareas, k = +d.k, j = k + +d.tm; if (j >= 0 && j < ts.length) [ts[k], ts[j]] = [ts[j], ts[k]]; }
+  else if (d.tb) b.tareas.splice(+d.tb, 1);
+  else if (d.db) b.diario.splice(+d.db, 1);
+  else if (d.dcb) b.docs.splice(+d.dcb, 1);
+  else hizo = false;
+  if (hizo) { leerForm(); pintarFicha(); } });
+fp.addEventListener("submit", (e) => e.preventDefault());
+// botones del pie
+$("#b-editar").addEventListener("click", () => ponerModo("editar"));
+$("#b-hecho").addEventListener("click", () => { leerForm(); if (!b.nombre) { pestana = "resumen"; pintarFicha(); fp.nombre.focus(); fp.nombre.reportValidity(); return; } guardarFicha(); ponerModo("leer"); });
+$("#b-cancelar").addEventListener("click", () => { if (data.proyectos[editando] && data.proyectos[editando]._nuevo) { dlg.close(); return; } b = antesEditar; ponerModo("leer"); });
+$("#b-cerrar").addEventListener("click", () => dlg.close());
+dlg.addEventListener("cancel", (e) => { if (modo === "editar") { e.preventDefault(); $("#b-cancelar").click(); } }); // Esc en edición = Cancelar
+dlg.addEventListener("close", () => {
+  const p = data.proyectos[editando];
+  if (p && p._nuevo) data.proyectos.splice(editando, 1); // nuevo sin confirmar: se descarta
+  editando = null; b = null; pintar(); cambiado();
+});
+$("#b-borrar").addEventListener("click", () => {
+  const p = data.proyectos[editando]; if (!confirm("¿Borrar «" + (p.nombre || "este proyecto") + "»?")) return;
+  data.proyectos.splice(editando, 1); editando = null; dlg.close();
+});
+document.querySelectorAll("[data-mov]").forEach((bt) => bt.addEventListener("click", () => {
+  // mueve dentro de su mismo grupo
+  const ps = data.proyectos, p = ps[editando], d = +bt.dataset.mov;
+  let j = editando + d; while (j >= 0 && j < ps.length && ps[j].grupo !== p.grupo) j += d;
+  if (j < 0 || j >= ps.length) return;
+  ps.splice(editando, 1); ps.splice(j, 0, p); editando = j; pintar(); cambiado();
+}));
+$("#b-nuevo").addEventListener("click", () => {
+  const g = ((filtros.identidad && data.grupos.find((x) => (x.rama || "lab") === filtros.identidad)) || data.grupos[0] || {}).id || "";
+  data.proyectos.unshift({ id: "p-" + Date.now().toString(36), nombre: "", grupo: g, identidad: ramaDe(g), estado: "idea", prioridad: "media", donde: "", url: "", siguiente: "", notas: "", actualizado: hoy(), _nuevo: true });
+  abrir(0, true); fp.nombre.focus();
+});
+
+/* --- grupos --- */
+function pintarGrupos() {
+  $("#gr-lista").innerHTML = RAMAS().map(([r, rn], ri) => {
+    const filas = data.grupos.map((g, i) => [g, i]).filter(([g]) => (g.rama || "lab") === r).map(([g, i]) => {
+      const n = data.proyectos.filter((p) => p.grupo === g.id).length;
+      return `<div class="gr-fila"><input value="${esc(g.nombre)}" data-g="${i}" aria-label="Nombre del grupo"><select data-gr="${i}" aria-label="Rama">${opciones(RAMAS(), g.rama || "lab")}</select><button class="btn" type="button" data-gm="-1" data-g="${i}" aria-label="Subir">↑</button><button class="btn" type="button" data-gm="1" data-g="${i}" aria-label="Bajar">↓</button><button class="btn del" type="button" data-gb="${i}" ${n ? `disabled title="Tiene ${n} proyectos"` : ""}>Borrar</button></div>`;
+    }).join("");
+    const vacia = !data.grupos.some((g) => (g.rama || "lab") === r) && !data.proyectos.some((p) => p.identidad === r);
+    return `<div class="gr-cab"><input value="${esc(rn)}" data-rn="${ri}" aria-label="Nombre de la rama"><button class="btn" type="button" data-rm="-1" data-r="${ri}" aria-label="Subir rama">↑</button><button class="btn" type="button" data-rm="1" data-r="${ri}" aria-label="Bajar rama">↓</button><button class="btn del" type="button" data-rb="${ri}" ${vacia ? "" : 'disabled title="Tiene grupos o proyectos"'}>Borrar</button></div>${filas || '<p class="vacio" style="padding:.2rem 0 .6rem">Sin grupos</p>'}`;
+  }).join("");
+}
+const asegurarRamas = () => { if (!data.ramas || !data.ramas.length) data.ramas = RAMAS_BASE.map(([id, nombre]) => ({ id, nombre })); };
+$("#b-grupos").addEventListener("click", () => { pintarGrupos(); $("#d-grupos").showModal(); });
+$("#gr-hecho").addEventListener("click", () => { $("#d-grupos").close(); pintar(); cambiado(); });
+$("#gr-nuevo").addEventListener("click", () => { data.grupos.push({ id: "g-" + Date.now().toString(36), nombre: "Grupo nuevo", rama: filtros.identidad || "lab" }); pintarGrupos(); cambiado(); });
+$("#gr-lista").addEventListener("change", (e) => { const i = e.target.dataset.gr; if (i == null) return; const g = data.grupos[+i]; g.rama = e.target.value; data.proyectos.forEach((p) => { if (p.grupo === g.id) p.identidad = g.rama; }); pintarGrupos(); cambiado(); });
+$("#gr-lista").addEventListener("input", (e) => {
+  const i = e.target.dataset.g; if (i != null) { data.grupos[+i].nombre = e.target.value; cambiado(); }
+  const r = e.target.dataset.rn; if (r != null) { asegurarRamas(); data.ramas[+r].nombre = e.target.value; cambiado(); }
+});
+$("#rama-nueva").addEventListener("click", () => { asegurarRamas(); data.ramas.push({ id: "r-" + Date.now().toString(36), nombre: "Rama nueva" }); pintarGrupos(); cambiado(); });
+$("#gr-lista").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; const gs = data.grupos;
+  if (b.dataset.gm) { const i = +b.dataset.g, d = +b.dataset.gm, r = gs[i].rama || "lab"; let j = i + d; while (j >= 0 && j < gs.length && (gs[j].rama || "lab") !== r) j += d; if (j >= 0 && j < gs.length) [gs[i], gs[j]] = [gs[j], gs[i]]; }
+  if (b.dataset.gb) gs.splice(+b.dataset.gb, 1);
+  if (b.dataset.rm) { asegurarRamas(); const rs = data.ramas, i = +b.dataset.r, j = i + +b.dataset.rm; if (j >= 0 && j < rs.length) [rs[i], rs[j]] = [rs[j], rs[i]]; }
+  if (b.dataset.rb) { asegurarRamas(); data.ramas.splice(+b.dataset.rb, 1); }
+  pintarGrupos(); cambiado();
+});
+
+/* --- filtros y búsqueda --- */
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-f]");
+  if (c) { const k = c.dataset.f, v = c.dataset.v; filtros[k] = k === "prioridad" && filtros[k] === v ? "" : v; pintar(); return; }
+  if (e.target.closest("a")) return;
+  const t = e.target.closest(".tj"); if (t) abrir(+t.dataset.i);
+});
+$("#f-identidad").addEventListener("change", (e) => { filtros.identidad = e.target.value; pintar(); });
+$("#f-prioridad").addEventListener("change", (e) => { filtros.prioridad = e.target.value; pintar(); });
+document.addEventListener("keydown", (e) => { const t = e.target.closest && e.target.closest(".tj"); if (t && e.target === t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(+t.dataset.i); } });
+$("#q").addEventListener("input", (e) => { vista.q = e.target.value; pintar(); });
+$("#agrupar").addEventListener("change", (e) => { vista.agrupar = e.target.value; try { localStorage.setItem("yv-projects-agrupar", vista.agrupar); } catch {} pintar(); });
+
+/* --- guardar y cargar --- */
+$("#b-guardar").addEventListener("click", async () => {
+  const b = $("#b-guardar"); b.disabled = true; estado("Guardando…");
+  data.actualizado = hoy();
+  try {
+    const j = await gh("PUT", FILE, { message: "PROjects: actualiza los proyectos", content: b64(JSON.stringify(data, null, 2) + "\n"), sha: sha || undefined, branch: BRANCH });
+    sha = j.content.sha; guardado = JSON.stringify(data); cambiado(); estado("Guardado.");
+  } catch (err) { b.disabled = false; estado(err.status === 409 || /sha|match/i.test(err.message) ? "La lista ha cambiado desde otro sitio (quizá desde un chat): recarga y repite el cambio." : "No se pudo guardar: " + err.message); }
+});
+$("#b-salir").addEventListener("click", () => { if (data && JSON.stringify(data) !== guardado && !confirm("Hay cambios sin guardar. ¿Salir igualmente?")) return; salir(); });
+addEventListener("beforeunload", (e) => { if (data && JSON.stringify(data) !== guardado) e.preventDefault(); });
+
+async function empezar() {
+  $("#v-login").hidden = true; $("#v-app").hidden = $("#v-bar").hidden = false; $("#lista").innerHTML = '<p class="vacio">Cargando…</p>';
+  try {
+    const j = await gh("GET", FILE + "?ref=" + BRANCH); sha = j.sha; data = JSON.parse(unb64(j.content));
+  } catch (err) {
+    if (err.status !== 404) { $("#lista").innerHTML = '<p class="vacio">No se pudo cargar: ' + esc(err.message) + "</p>"; return; }
+    // 404: o el archivo aún no existe, o la clave no ve el repositorio
+    const r = await fetch("https://api.github.com/repos/" + REPO, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } }).catch(() => null);
+    if (!r || !r.ok) { salir("Esa clave no tiene acceso al repositorio projects-datos."); return; }
+    sha = null; data = { version: 1, actualizado: hoy(), grupos: [{ id: "general", nombre: "General", rama: "lab" }], proyectos: [] };
+  }
+  data.grupos = data.grupos || []; data.proyectos = data.proyectos || [];
+  guardado = JSON.stringify(data); pintar(); cambiado();
+}
+$("#f-login").addEventListener("submit", async (e) => {
+  e.preventDefault(); const b = $("#b-entrar"); b.disabled = true; token = $("#clave").value.trim();
+  try {
+    const r = await fetch("https://api.github.com/repos/" + REPO, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } });
+    const j = await r.json();
+    if (!r.ok) throw new Error(r.status === 401 ? "Clave no válida." : "Esa clave no tiene acceso al repositorio projects-datos.");
+    if (!(j.permissions && j.permissions.push)) throw new Error("La clave solo puede leer: dale permiso de escritura en «Contents».");
+    try { localStorage.setItem(SKEY, token); } catch {} $("#clave").value = ""; empezar();
+  } catch (err) { token = null; $("#msg-login").textContent = err.message; } finally { b.disabled = false; }
+});
+if (token) empezar(); else salir();
+})();
+</script>
+</body>
+</html>

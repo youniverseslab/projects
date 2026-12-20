@@ -1,0 +1,22 @@
+# Comprueba PROjects en cada subida: errores de sintaxis y archivos que faltan.
+# Si algo falla, GitHub lo marca con una ✗ roja en la subida y te avisa por correo.
+name: Comprobar PROjects
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/comprobar.mjs
